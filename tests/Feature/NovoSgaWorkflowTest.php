@@ -25,6 +25,9 @@ class NovoSgaWorkflowTest extends TestCase
 
     public function test_full_queue_lifecycle_triage_attendance_monitor_panel_and_archive(): void
     {
+        Atendimento::query()->delete();
+        \App\Models\Contador::query()->update(['numero' => 1]);
+
         // 1. Login as admin
         $loginRes = $this->postJson('/api/auth/login', [
             'login' => 'admin',
