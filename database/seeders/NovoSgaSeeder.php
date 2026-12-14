@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Agendamento;
+use App\Models\Atendimento;
 use App\Models\Cliente;
 use App\Models\Contador;
 use App\Models\Departamento;
@@ -10,6 +11,7 @@ use App\Models\Local;
 use App\Models\Lotacao;
 use App\Models\Metadata;
 use App\Models\Painel;
+use App\Models\PainelSenha;
 use App\Models\Perfil;
 use App\Models\Prioridade;
 use App\Models\Servico;
@@ -222,5 +224,98 @@ class NovoSgaSeeder extends Seeder
             ]
         );
         $panel->servicos()->syncWithoutDetaching([$srvInfo->id, $srvFinance->id, $srvTech->id, $srvAppt->id]);
+
+        // 12. Sample Rich Ticket & Call Data (for demo/screenshots when empty)
+        if (Atendimento::where('unidade_id', $mainUnit->id)->count() === 0) {
+            $prioUrgent = Prioridade::where('peso', 2)->first() ?? $prioPriority;
+            $c3 = Cliente::where('documento', '10020030003')->first();
+
+            // Finished tickets
+            $finishedData = [
+                [$srvInfo, 'INF', 1, $prioNormal, $c1, 180, 25, 420],
+                [$srvFinance, 'FIN', 1, $prioPriority, $c2, 95, 18, 310],
+                [$srvTech, 'TEC', 1, $prioNormal, $c3, 240, 30, 540],
+                [$srvInfo, 'INF', 2, $prioNormal, null, 150, 20, 280],
+            ];
+            foreach ($finishedData as [$srv, $sig, $num, $prio, $cli, $wait, $disp, $srvDur]) {
+                $cheg = now()->subMinutes(45);
+                $cha = $cheg->copy()->addSeconds($wait);
+                $ini = $cha->copy()->addSeconds($disp);
+                $fim = $ini->copy()->addSeconds($srvDur);
+                Atendimento::create([
+                    'unidade_id' => $mainUnit->id,
+                    'servico_id' => $srv->id,
+                    'prioridade_id' => $prio->id,
+                    'usuario_id' => $attendant->id,
+                    'usuario_tri_id' => $triageUser->id,
+                    'cliente_id' => $cli?->id,
+                    'local_id' => $localGuiche->id,
+                    'num_local' => 1,
+                    'senha_sigla' => $sig,
+                    'senha_numero' => $num,
+                    'dt_cheg' => $cheg,
+                    'dt_cha' => $cha,
+                    'dt_ini' => $ini,
+                    'dt_fim' => $fim,
+                    'tempo_espera' => $wait,
+                    'tempo_deslocamento' => $disp,
+                    'tempo_atendimento' => $srvDur,
+                    'tempo_permanencia' => $wait + $disp + $srvDur,
+                    'status' => Atendimento::STATUS_ENCERRADO,
+                    'resolucao' => Atendimento::RESOLUCAO_RESOLVIDO,
+                ]);
+            }
+
+            // Active waiting tickets
+            Atendimento::create([
+                'unidade_id' => $mainUnit->id, 'servico_id' => $srvInfo->id, 'prioridade_id' => $prioPriority->id,
+                'usuario_tri_id' => $triageUser->id, 'cliente_id' => $c1->id,
+                'senha_sigla' => 'INF', 'senha_numero' => 3, 'dt_cheg' => now()->subMinutes(8), 'status' => Atendimento::STATUS_EMITIDA,
+            ]);
+            Atendimento::create([
+                'unidade_id' => $mainUnit->id, 'servico_id' => $srvFinance->id, 'prioridade_id' => $prioNormal->id,
+                'usuario_tri_id' => $triageUser->id, 'cliente_id' => $c2->id,
+                'senha_sigla' => 'FIN', 'senha_numero' => 2, 'dt_cheg' => now()->subMinutes(6), 'status' => Atendimento::STATUS_EMITIDA,
+            ]);
+            Atendimento::create([
+                'unidade_id' => $mainUnit->id, 'servico_id' => $srvTech->id, 'prioridade_id' => $prioUrgent->id,
+                'usuario_tri_id' => $triageUser->id, 'cliente_id' => $c3?->id,
+                'senha_sigla' => 'TEC', 'senha_numero' => 2, 'dt_cheg' => now()->subMinutes(4), 'status' => Atendimento::STATUS_EMITIDA,
+            ]);
+            Atendimento::create([
+                'unidade_id' => $mainUnit->id, 'servico_id' => $srvInfo->id, 'prioridade_id' => $prioNormal->id,
+                'usuario_tri_id' => $triageUser->id,
+                'senha_sigla' => 'INF', 'senha_numero' => 4, 'dt_cheg' => now()->subMinutes(2), 'status' => Atendimento::STATUS_EMITIDA,
+            ]);
+
+            // Update counters
+            Contador::where('unidade_id', $mainUnit->id)->where('servico_id', $srvInfo->id)->update(['numero' => 5]);
+            Contador::where('unidade_id', $mainUnit->id)->where('servico_id', $srvFinance->id)->update(['numero' => 3]);
+            Contador::where('unidade_id', $mainUnit->id)->where('servico_id', $srvTech->id)->update(['numero' => 3]);
+
+            // Sample Lobby Display calls
+            $calls = [
+                [$srvInfo, 2, 'INF', $prioNormal, 1, null],
+                [$srvTech, 1, 'TEC', $prioNormal, 2, $c3],
+                [$srvFinance, 1, 'FIN', $prioPriority, 1, $c2],
+            ];
+            foreach ($calls as [$srv, $num, $sig, $prio, $numLocal, $cli]) {
+                PainelSenha::create([
+                    'unidade_id' => $mainUnit->id,
+                    'servico_id' => $srv->id,
+                    'num_senha' => $num,
+                    'sig_senha' => $sig,
+                    'msg_senha' => "Please proceed when {$sig} is called",
+                    'local' => 'Counter',
+                    'num_local' => $numLocal,
+                    'peso' => $prio->peso,
+                    'prioridade' => $prio->nome,
+                    'cor_prioridade' => $prio->cor,
+                    'nome_cliente' => $cli?->nome,
+                    'documento_cliente' => $cli?->documento,
+                    'created_at' => now(),
+                ]);
+            }
+        }
     }
 }
