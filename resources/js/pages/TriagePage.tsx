@@ -343,7 +343,7 @@ export const TriagePage: React.FC = () => {
               className="border border-dashed border-slate-300 rounded-xl p-5 text-center bg-slate-50"
             >
               <p className="text-xs font-bold uppercase tracking-wider text-slate-600">
-                {issuedTicket.print_config?.cabecalho ?? 'NovoSGA'}
+                {issuedTicket.print_config?.cabecalho ?? 'QueueFlow'}
               </p>
               {issuedTicket.print_config?.exibir_nome_unidade !== false && (
                 <p className="text-xs text-slate-500 mt-0.5">{issuedTicket.ticket.unidade?.nome}</p>

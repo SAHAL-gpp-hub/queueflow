@@ -23,6 +23,7 @@
     }
   ],
   "env": {
+    "APP_NAME": "QueueFlow",
     "APP_ENV": "production",
     "APP_DEBUG": "false",
     "APP_CONFIG_CACHE": "/tmp/config.php",

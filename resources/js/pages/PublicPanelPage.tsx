@@ -69,7 +69,7 @@ export const PublicPanelPage: React.FC = () => {
       {/* Header */}
       <header className="bg-blue-900 text-white px-8 py-4 flex items-center justify-between shadow-md">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">{data?.panel?.unidade_nome ?? 'NovoSGA'}</h1>
+          <h1 className="text-2xl font-bold tracking-tight">{data?.panel?.unidade_nome ?? 'QueueFlow'}</h1>
           <p className="text-xs text-blue-200 uppercase tracking-wider">{data?.panel?.nome ?? 'Display Panel'}</p>
         </div>
         <div className="flex items-center gap-6">

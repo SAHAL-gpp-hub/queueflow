@@ -49,7 +49,7 @@ class NovoSgaSeeder extends Seeder
                 'descricao' => 'Primary customer service center',
                 'ativo' => true,
                 'timezone' => 'UTC',
-                'impressao_cabecalho' => 'NovoSGA Queue System',
+                'impressao_cabecalho' => 'QueueFlow Queue System',
                 'impressao_rodape' => 'Please wait for your number on the display',
             ]
         );
@@ -60,7 +60,7 @@ class NovoSgaSeeder extends Seeder
                 'descricao' => 'Downtown service desk',
                 'ativo' => true,
                 'timezone' => 'UTC',
-                'impressao_cabecalho' => 'NovoSGA - Downtown',
+                'impressao_cabecalho' => 'QueueFlow - Downtown',
                 'impressao_rodape' => 'Thank you for visiting us',
             ]
         );
@@ -100,7 +100,7 @@ class NovoSgaSeeder extends Seeder
             [
                 'name' => 'System',
                 'sobrenome' => 'Administrator',
-                'email' => 'admin@novosga.local',
+                'email' => 'admin@queueflow.local',
                 'password' => Hash::make('123456'),
                 'ativo' => true,
                 'admin' => true,
@@ -112,7 +112,7 @@ class NovoSgaSeeder extends Seeder
             [
                 'name' => 'Sarah',
                 'sobrenome' => 'Connor',
-                'email' => 'attendant@novosga.local',
+                'email' => 'attendant@queueflow.local',
                 'password' => Hash::make('123456'),
                 'ativo' => true,
                 'admin' => false,
@@ -124,7 +124,7 @@ class NovoSgaSeeder extends Seeder
             [
                 'name' => 'Lucas',
                 'sobrenome' => 'Silva',
-                'email' => 'triage@novosga.local',
+                'email' => 'triage@queueflow.local',
                 'password' => Hash::make('123456'),
                 'ativo' => true,
                 'admin' => false,

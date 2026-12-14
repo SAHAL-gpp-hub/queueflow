@@ -79,7 +79,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               <Activity className="w-5 h-5" />
             </div>
             <div>
-              <span className="font-bold text-slate-900 text-lg tracking-tight">NovoSGA</span>
+              <span className="font-bold text-slate-900 text-lg tracking-tight">QueueFlow</span>
               <span className="block text-[10px] font-semibold uppercase tracking-wider text-blue-600">
                 Queue System
               </span>
@@ -151,7 +151,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             <h1 className="text-sm font-semibold text-slate-700 hidden sm:block">
               {visibleNav.find((n) =>
                 n.to === '/' ? location.pathname === '/' : location.pathname.startsWith(n.to)
-              )?.label ?? 'NovoSGA'}
+              )?.label ?? 'QueueFlow'}
             </h1>
           </div>
 

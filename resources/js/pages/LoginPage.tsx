@@ -39,7 +39,7 @@ export const LoginPage: React.FC = () => {
               <Activity className="w-6 h-6 text-white" />
             </div>
             <div>
-              <h1 className="text-2xl font-bold tracking-tight">NovoSGA</h1>
+              <h1 className="text-2xl font-bold tracking-tight">QueueFlow</h1>
               <p className="text-blue-100 text-xs font-medium">Customer Queue Management System</p>
             </div>
           </div>
